@@ -434,12 +434,12 @@ jobs:
 
     - name: Set up SonarQube (Download)
       #if: steps.sonar-qube.outputs.cache-hit != 'true'
-      shell: cmd
+      shell: pwsh
       run: |
-        pushd test
+        Push-Location test
         C:\msys64\usr\bin\wget.exe -nv --timeout=10 https://repo1.maven.org/maven2/org/sonarsource/sonarqube/sonar-application/${{ matrix.sonarqube }}/sonar-application-${{ matrix.sonarqube }}.zip
-        unzip -qq sonar-application-${{ matrix.sonarqube }}.zip
-        popd
+        Expand-Archive -LiteralPath "sonar-application-${{ matrix.sonarqube }}.zip" -DestinationPath "." -Force
+        Pop-Location
 
     # Download & install SonarScanner
     #
@@ -452,12 +452,12 @@ jobs:
 
     - name: Set up SonarScanner for Windows (Download)
       #if: steps.sonar-scanner.outputs.cache-hit != 'true'
-      shell: cmd
+      shell: pwsh
       run: |
-        pushd test
-        C:\msys64\usr\bin\wget -nv --timeout=10 https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${{ matrix.sonarscanner }}.zip
-        unzip -qq sonar-scanner-cli-${{ matrix.sonarscanner }}.zip
-        popd
+        Push-Location test
+        C:\msys64\usr\bin\wget.exe -nv --timeout=10 https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${{ matrix.sonarscanner }}.zip
+        Expand-Archive -LiteralPath "sonar-scanner-cli-${{ matrix.sonarscanner }}.zip" -DestinationPath "." -Force
+        Pop-Location
 
     # download & install cxx plugin
     # - copy it to target folder, behave script expect it there
