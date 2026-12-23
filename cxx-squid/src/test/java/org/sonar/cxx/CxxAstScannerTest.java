@@ -115,6 +115,14 @@ class CxxAstScannerTest {
   }
 
   @Test
+  void dataMembersWithEmptyBracedInitializer() throws IOException {
+    var tester = CxxFileTesterHelper.create("src/test/resources/metrics/data_members.cc", ".", "");
+    SourceFile file = CxxAstScanner.scanSingleInputFile(tester.asInputFile());
+    assertThat(file.getInt(CxxMetric.CLASSES)).isEqualTo(1);
+    assertThat(file.getInt(CxxMetric.FUNCTIONS)).isEqualTo(2);
+  }
+
+  @Test
   void classes() throws IOException {
     var tester = CxxFileTesterHelper.create("src/test/resources/metrics/classes.cc", ".", "");
     SourceFile file = CxxAstScanner.scanSingleInputFile(tester.asInputFile());
