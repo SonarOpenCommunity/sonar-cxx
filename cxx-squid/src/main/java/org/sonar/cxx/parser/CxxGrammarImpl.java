@@ -1551,6 +1551,17 @@ public enum CxxGrammarImpl implements GrammarRuleKey {
       b.optional(attributeSpecifierSeq), // C++
       b.optional(cliAttributes), // C++/CLI
       b.optional(functionDeclSpecifierSeq), // C++
+      b.nextNot( // negative lookahead
+        // data member like 'int a{};' or 'void (*f)(int){};' are not a function definition
+        b.zeroOrMore(ptrOperator),
+        b.firstOf(
+          declaratorId,
+          b.sequence("(", b.oneOrMore(ptrOperator), declaratorId, ")", b.optional(parametersAndQualifiers))
+        ),
+        b.optional(attributeSpecifierSeq),
+        b.zeroOrMore("[", b.optional(constantExpression), "]"),
+        "{", "}", b.firstOf(";", ",")
+      ),
       declarator, //C++
       b.firstOf(
         requiresClause,

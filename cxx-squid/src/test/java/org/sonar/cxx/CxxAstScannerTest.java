@@ -89,7 +89,7 @@ class CxxAstScannerTest {
   void lines() throws IOException {
     var tester = CxxFileTesterHelper.create("src/test/resources/metrics/classes.cc", ".", "");
     SourceFile file = CxxAstScanner.scanSingleInputFile(tester.asInputFile());
-    assertThat(file.getInt(CxxMetric.LINES)).isEqualTo(7);
+    assertThat(file.getInt(CxxMetric.LINES)).isEqualTo(19);
   }
 
   @Test
@@ -97,7 +97,7 @@ class CxxAstScannerTest {
 
     var tester = CxxFileTesterHelper.create("src/test/resources/metrics/classes.cc", ".", "");
     SourceFile file = CxxAstScanner.scanSingleInputFile(tester.asInputFile());
-    assertThat(file.getInt(CxxMetric.LINES_OF_CODE)).isEqualTo(5);
+    assertThat(file.getInt(CxxMetric.LINES_OF_CODE)).isEqualTo(14);
   }
 
   @Test
@@ -119,6 +119,7 @@ class CxxAstScannerTest {
     var tester = CxxFileTesterHelper.create("src/test/resources/metrics/classes.cc", ".", "");
     SourceFile file = CxxAstScanner.scanSingleInputFile(tester.asInputFile());
     assertThat(file.getInt(CxxMetric.CLASSES)).isEqualTo(2);
+    assertThat(file.getInt(CxxMetric.FUNCTIONS)).isEqualTo(3);
   }
 
   @Test
