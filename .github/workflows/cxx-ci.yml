@@ -226,12 +226,12 @@ jobs:
         os: [ubuntu-latest]
         java: [ '21' ]
         distribution: [ 'temurin' ]
-        sonarqube: [ '26.1.0.118079', '26.9.0.129388' ]
+        sonarqube: [ '26.2.0.119303', '26.9.0.129388' ]
         include:
-          - sonarqube: '26.1.0.118079'
-            sonarscanner: '8.0.1.6346'
+          - sonarqube: '26.2.0.119303'
+            sonarscanner: '8.5.0.16571'
           - sonarqube: '26.9.0.129388'
-            sonarscanner: '8.1.0.6389'
+            sonarscanner: '8.5.0.16571'
 
     runs-on: ${{ matrix.os }}
     needs: [build-linux, verify-rules]
@@ -376,12 +376,12 @@ jobs:
         os: [windows-latest]
         java: [ '21' ]
         distribution: [ 'temurin' ]
-        sonarqube: [ '26.1.0.118079', '26.9.0.129388' ]
+        sonarqube: [ '26.2.0.119303', '26.9.0.129388' ]
         include:
-          - sonarqube: '26.1.0.118079'
-            sonarscanner: '8.0.1.6346'
+          - sonarqube: '26.2.0.119303'
+            sonarscanner: '8.5.0.16571'
           - sonarqube: '26.9.0.129388'
-            sonarscanner: '8.1.0.6389'
+            sonarscanner: '8.5.0.16571'
 
     runs-on: ${{ matrix.os }}
     # needs build-linux because of JAR artifacts
